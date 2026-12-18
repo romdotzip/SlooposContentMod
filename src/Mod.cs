@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Reflection;
+﻿using System.Reflection;
+using HarmonyLib;
 
 // The title of your mod, as displayed in menus
 [assembly: AssemblyTitle("Sloopo's Content Mod")]
@@ -15,8 +12,8 @@ using System.Reflection;
 
 namespace DuckGame.SlooposContentMod
 {
-    public class SlooposContentMod : Mod
-    {
+	public class SlooposContentMod : Mod
+	{
 		// The mod's priority; this property controls the load order of the mod.
 		public override Priority priority
 		{
@@ -32,7 +29,39 @@ namespace DuckGame.SlooposContentMod
 		// This function is run after all mods are loaded.
 		protected override void OnPostInitialize()
 		{
-			base.OnPostInitialize();
+			Teams.core.teams.Add(new Team("Open-backs", GetPath("Hats/openbackheadphones/Open-back Headphones"), false, false, new Vec2()));
+			
+			Harmony h = new Harmony("slooposcontentmod");
+			h.PatchAll(Assembly.GetExecutingAssembly());
+		}
+
+		[HarmonyPatch(typeof(HatSelector), "ConfirmTeamSelection")]
+		public static class ConfirmTeamSelectionPatch
+		{
+			private static void Postfix(HatSelector __instance)
+			{
+				Team team = __instance.profile.team;
+				ProfileBox2 box = __instance.box;
+			    if (team == Teams.GetTeam("Open-back Headphones"))
+			    {
+			        Hat equipment = box.duck.GetEquipment(typeof (Hat)) as Hat;
+			        Hat hat = new OpenbackHeadphonesTeamHat(0.0f, 0.0f, team, box.duck.profile);
+			        Level.Add(hat);
+			        box.duck.Equip(hat, false);
+			        box.duck.Fondle(hat);
+			        if (__instance.hat != null)
+			          Level.Remove(__instance.hat);
+			        __instance.hat = hat;
+			        if (equipment != null)
+			        {
+			          Level.Remove(equipment);
+			          if (Network.isActive)
+			            Send.Message(new NMUnequip(box.duck, equipment), NetMessagePriority.ReliableOrdered);
+			        }
+			        if (Network.isActive)
+			          Send.Message(new NMEquip(box.duck, __instance.hat), NetMessagePriority.ReliableOrdered);
+			    }
+			}
 		}
 	}
 }

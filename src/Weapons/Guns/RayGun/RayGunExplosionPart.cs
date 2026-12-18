@@ -5,7 +5,6 @@
         private bool _created;
         private readonly SpriteMap _sprite;
         private float _wait;
-        private bool _smoked;
         
         public RayGunExplosionPart(float xpos, float ypos, bool doWait = true)
             : base(xpos, ypos)

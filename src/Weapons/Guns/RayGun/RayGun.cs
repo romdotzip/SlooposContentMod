@@ -27,7 +27,7 @@
             
             this.ammo = 20;
             this._ammoType = new ATRayGun();
-            this._barrelOffsetTL = new Vec2(11f, 12f);
+            this._barrelOffsetTL = new Vec2(27f, 15f);
            
             this.physicsMaterial = PhysicsMaterial.Metal;
             this._fireRumble = RumbleIntensity.Heavy;

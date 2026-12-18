@@ -8,9 +8,6 @@ namespace DuckGame.SlooposContentMod
       private readonly Tex2D _beem;
       private readonly float _thickness;
       private readonly float _explosionSize = 10f;
-      private float _travelTime;
-      private bool _gravityAffected;
-      private int _totalSteps;
 
       private int _drawCount = 0;
       private Vec2 _initialDrawStart;
@@ -61,7 +58,6 @@ namespace DuckGame.SlooposContentMod
         _drawCount++;
         float length = (this.drawStart - this.drawEnd).length;
         float val = 0.0f;
-        float num1 = 10f;
         float num3 = 8f;
         while (true)
         {
