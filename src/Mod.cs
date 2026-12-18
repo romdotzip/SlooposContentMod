@@ -42,7 +42,7 @@ namespace DuckGame.SlooposContentMod
 			{
 				Team team = __instance.profile.team;
 				ProfileBox2 box = __instance.box;
-			    if (team == Teams.GetTeam("Open-back Headphones"))
+			    if (team == Teams.GetTeam("Open-backs"))
 			    {
 			        Hat equipment = box.duck.GetEquipment(typeof (Hat)) as Hat;
 			        Hat hat = new OpenbackHeadphonesTeamHat(0.0f, 0.0f, team, box.duck.profile);
