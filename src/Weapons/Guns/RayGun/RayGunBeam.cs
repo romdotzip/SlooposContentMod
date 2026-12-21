@@ -5,6 +5,7 @@ namespace DuckGame.SlooposContentMod
     [Obsolete("Class is obsolete as its not currently in use. May be used in the future.")]
     public class RayGunBeam : Thing
     {
+        
         private readonly Tex2D _beamTexture;
         private float _alpha = 2f;
         private readonly float _thickness = 1f;
@@ -14,7 +15,7 @@ namespace DuckGame.SlooposContentMod
         public RayGunBeam(Vec2 pos, Vec2 target)
             : base(pos.x, pos.y)
         {
-            _beamTexture = Content.Load<Tex2D>(GetPath("raygunbeam"));
+            _beamTexture = Content.Load<Tex2D>(GetPath("raygunbeam-small"));
             _target = target;
         }
 

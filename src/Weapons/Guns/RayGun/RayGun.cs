@@ -14,7 +14,7 @@
             this.editorTooltip = "An icon. Can't get much better than aimin' straight down and shootin'.";
             
             this._sprite = new SpriteMap(GetPath("guns/raygun/raygun"), 32, 32);
-            this._sprite.AddAnimation("idle", .03f, true, 0, 1, 2, 3, 4, 5, 6);
+            this._sprite.AddAnimation("idle", .03f, true, 0, 1, 3, 4, 5, 6);
             this._sprite.AddAnimation("fire", .25f, false, 7, 8, 9, 10);
             this._sprite.AddAnimation("empty", .09f, true, 0, 1, 2);
             this._sprite.SetAnimation("idle");
@@ -24,10 +24,11 @@
             this.collisionSize = new Vec2(17f, 7f);
             
             this._fireSound = GetPath("guns/raygun/raygun-shoot-short.mp3");
+            //this._clickSound = GetPath("guns/raygun/raygun-reload.mp3");
             
             this.ammo = 20;
             this._ammoType = new ATRayGun();
-            this._barrelOffsetTL = new Vec2(27f, 15f);
+            this._barrelOffsetTL = new Vec2(27f, 13f);
            
             this.physicsMaterial = PhysicsMaterial.Metal;
             this._fireRumble = RumbleIntensity.Heavy;

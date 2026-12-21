@@ -1,0 +1,68 @@
+﻿using System.ComponentModel;
+
+namespace DuckGame.SlooposContentMod {
+    using System;
+    
+    [EditorGroup("Guns|Sloopo's Content Mod")]
+    public class AcidGat : Gun
+    {
+        private SpriteMap _sprite;
+        private string basePath = "guns/acidgat/";
+
+        public AcidGat(float xval, float yval) : base(xval, yval)
+        {
+            this._editorName = "Acid Gat";
+            this._bio = "I like what I see... keep it up, box.";
+            this.editorTooltip = "High round efficiency, acid, and monkeys all in one--the greatest BlunderWeapon(TM) there is.";
+            
+            this._sprite = new SpriteMap(GetPath(basePath + "acidgat"), 32, 32);
+            if (Rando.Int(0, 100) < 50)
+                this._sprite.AddAnimation("idle", .09f, true, 8, 9, 10, 11, 12, 13, 14, 15, 16);
+            else
+                this._sprite.AddAnimation("idle", .09f, true, 
+                    18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35);
+            
+            this._sprite.AddAnimation("fire", .25f, true, 0, 1, 2, 3, 4, 5, 6, 7);
+            this._sprite.AddAnimation("empty", .09f, true, 36);
+            this._sprite.SetAnimation("idle");
+            this.graphic = _sprite;
+            this.center = new Vec2(14f, 19f);
+            this.collisionOffset = new Vec2(-11f, -4f);
+            this.collisionSize = new Vec2(27f, 7f);
+            
+            this._fireSound = GetPath(basePath + "acidgat-shoot.mp3");
+            //this._clickSound = GetPath("guns/raygun/raygun-reload.mp3");
+            
+            this.ammo = 12;
+            this._ammoType = new ATAcidGat();
+            this._barrelOffsetTL = new Vec2(30f, 17f);
+           
+            this.physicsMaterial = PhysicsMaterial.Metal;
+            this._fireRumble = RumbleIntensity.Heavy;
+            this._kickForce = 3.6f;
+        }
+        
+        public override void Update()
+        {
+            if (this._sprite.currentAnimation == "fire" && this._sprite.finished)
+                this._sprite.SetAnimation("idle");
+            base.Update();
+        }
+
+        public override void OnPressAction()
+        {
+            if (this.ammo > 0)
+            {
+                this._sprite.SetAnimation("fire");
+            }
+            else
+                this._sprite.SetAnimation("empty");
+            this.Fire();
+        }
+
+        public override void Fire()
+        {
+            base.Fire();
+        }
+    }
+}

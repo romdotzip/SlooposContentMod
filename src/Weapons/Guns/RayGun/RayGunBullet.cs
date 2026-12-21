@@ -25,7 +25,7 @@ namespace DuckGame.SlooposContentMod
         : base(xval, yval, type, ang, owner, rbound, distance, tracer, network)
       {
         this._thickness = type.bulletThickness;
-        this._beem = Content.Load<Tex2D>(GetPath("guns/raygun/raygunbeam"));
+        this._beem = Content.Load<Tex2D>(GetPath("guns/raygun/raygunbeam-small"));
         this.gravityAffected = false;
         this.alpha = 1f;
         this._angle = -1f;
