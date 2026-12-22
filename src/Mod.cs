@@ -1,4 +1,6 @@
-﻿using System.Reflection;
+﻿using System;
+using System.IO;
+using System.Reflection;
 using HarmonyLib;
 
 // The title of your mod, as displayed in menus
@@ -14,16 +16,14 @@ namespace DuckGame.SlooposContentMod
 {
 	public class SlooposContentMod : Mod
 	{
-		// The mod's priority; this property controls the load order of the mod.
-		public override Priority priority
-		{
-			get { return base.priority; }
-		}
+		private static string rootDir;
 
 		// This function is run before all mods are finished loading.
 		protected override void OnPreInitialize()
 		{
 			base.OnPreInitialize();
+			rootDir = configuration.directory;
+			AppDomain.CurrentDomain.AssemblyResolve += ResolveLocal;
 		}
 
 		// This function is run after all mods are loaded.
@@ -33,6 +33,14 @@ namespace DuckGame.SlooposContentMod
 			
 			Harmony h = new Harmony("slooposcontentmod");
 			h.PatchAll(Assembly.GetExecutingAssembly());
+		}
+		
+		private static Assembly ResolveLocal(object sender, ResolveEventArgs args)
+		{
+			string simpleName = new AssemblyName(args.Name).Name;
+			string path = Path.Combine(rootDir, simpleName + ".dll");
+			if (File.Exists(path)) return Assembly.LoadFrom(path);
+				return null;
 		}
 
 		[HarmonyPatch(typeof(HatSelector), "ConfirmTeamSelection")]

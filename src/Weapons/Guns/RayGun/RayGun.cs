@@ -4,8 +4,9 @@
     [EditorGroup("Guns|Sloopo's Content Mod")]
     public class RayGun : Gun
     {
-        // Property to hold our sprite.
         private SpriteMap _sprite;
+        private string _basePath = "guns/raygun/";
+        private string _fireSoundPath;
 
         public RayGun(float xval, float yval) : base(xval, yval)
         {
@@ -23,8 +24,9 @@
             this.collisionOffset = new Vec2(-8f, -5f);
             this.collisionSize = new Vec2(17f, 7f);
             
-            this._fireSound = GetPath("guns/raygun/raygun-shoot-short.mp3");
-            //this._clickSound = GetPath("guns/raygun/raygun-reload.mp3");
+            this._fireSoundPath = GetPath(_basePath + "raygun-shoot-short-quieter.mp3");
+            this._fireSound = _fireSoundPath;
+            //this._clickSound = GetPath(basePath + "raygun-reload.mp3");
             
             this.ammo = 20;
             this._ammoType = new ATRayGun();

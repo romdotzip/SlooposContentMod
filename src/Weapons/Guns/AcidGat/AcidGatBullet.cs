@@ -36,8 +36,8 @@ namespace DuckGame.SlooposContentMod
       {
         if (!destroyed)
           return;
-        RayGunExplosionPart rayGunExplosionPart = new RayGunExplosionPart(this.x, this.y);
-        Level.Add(rayGunExplosionPart);
+        AcidGatExplosionPart acidGatExplosionPart = new AcidGatExplosionPart(this.x, this.y);
+        Level.Add(acidGatExplosionPart);
         //SFX.Play(GetPath("guns/raygun/raygun-hit.mp3"), 1f, Rando.Float(-0.5f, -0.3f));
         if (!this.isLocal)
           return;

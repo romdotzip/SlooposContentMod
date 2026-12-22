@@ -13,13 +13,13 @@
             switch (Rando.ChooseInt(0, 1, 2))
             {
                 case 0:
-                    this._sprite.AddAnimation("explode", 1f, false, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+                    this._sprite.AddAnimation("explode", 1f, false, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13);
                     break;
                 case 1:
-                    this._sprite.AddAnimation("explode", 1.2f, false, 0, 1, 2, 3, 4, 5, 5, 6, 7, 8, 9, 10);
+                    this._sprite.AddAnimation("explode", 1.2f, false, 0, 1, 2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 11, 12, 13);
                     break;
                 case 2:
-                    this._sprite.AddAnimation("explode", 0.9f, false, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10);
+                    this._sprite.AddAnimation("explode", 0.9f, false, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10, 11, 12, 13);
                     break;
             }
             this._sprite.SetAnimation("explode");
