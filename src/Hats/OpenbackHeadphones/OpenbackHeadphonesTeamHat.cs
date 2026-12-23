@@ -1,6 +1,8 @@
-﻿
+﻿using System;
+
 namespace DuckGame.SlooposContentMod
 {
+    [Obsolete("Class is obsolete as its not currently in use. May be used in the future, but I honestly doubt it.")]
     public class OpenbackHeadphonesTeamHat : TeamHat
     {
         private Sprite _unequippedSprite; 

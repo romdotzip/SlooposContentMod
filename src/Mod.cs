@@ -28,7 +28,7 @@ namespace DuckGame.SlooposContentMod
 		protected override void OnPostInitialize()
 		{
 			_musicManager = new MusicManager(GetPath("music/"));
-			_hatManager = new HatManager();
+			_hatManager = new HatManager(GetPath("hats/"));
 			
 			Teams.core.teams.Add(new Team("Open-backs", GetPath("Hats/openbackheadphones/Open-back Headphones"), false, false, new Vec2()));
 			

@@ -1,81 +1,39 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using HarmonyLib;
 
 namespace DuckGame.SlooposContentMod
 {
     public class HatManager
     {
-        [HarmonyPatch(typeof(Duck), "InitProfile")]
-        public static class Duck_InitProfile_Patch
+        private string _basePath;
+        private static SpriteMap _openbackHeadphonesSprite;
+        private static bool _initLog;
+
+        public HatManager(string basePath)
         {
-            private static void Postfix(Duck __instance)
-            {
-                Logger.Log("Replaced TeamHat with OpenbackHeadphonesTeamHat",
-                    "HatManager.Duck_InitProfile()");
-                
-                if (__instance.profile.team == Teams.GetTeam("Open-backs"))
-                {
-                    Hat e = new OpenbackHeadphonesTeamHat(0.0f, 0.0f, __instance.team, __instance.profile);
-                    if (RockScoreboard.initializingDucks)
-                        e.IgnoreNetworkSync();
-                    Level.Add(e);
-                    __instance.Equip(e, false, true);
-                }
-            }
+            _basePath = basePath;
+            _openbackHeadphonesSprite = new SpriteMap(_basePath + "openbackheadphones/Open-back Headphones-pickup", 32, 32);
         }
-        
-        [HarmonyPatch(typeof(Duck), "ConvertDuck")]
-        public static class Duck_ConvertDuck_Patch
+
+        [HarmonyPatch(typeof(TeamHat), "Update")]
+        public static class TeamHat_Update_Patch
         {
-            private static void Postfix(Duck __instance, Duck to)
+            private static void Postfix(TeamHat __instance)
             {
-                Logger.Log("Replaced TeamHat with OpenbackHeadphonesTeamHat",
-                    "HatManager.Duck_ConvertDuck()");
-                
-                if (to.profile.team == Teams.GetTeam("Open-backs"))
+                if (__instance.team == Teams.GetTeam("Open-backs"))
                 {
-                    Equipment equipment = __instance.GetEquipment(typeof (TeamHat));
-                    if (equipment != null)
-                        __instance.Unequip(equipment);
-                    if (to.profile.team.hasHat)
+                    try
                     {
-                        Hat e = new OpenbackHeadphonesTeamHat(0.0f, 0.0f, to.profile.team, to.profile);
-                        Level.Add(e);
-                        __instance.Equip(e, false);
+                        __instance.pickupSprite = _openbackHeadphonesSprite;
+                    }
+                    catch (Exception e)
+                    {
+                        Logger.Log("Failed to patch method: " + e.Message, "HatManager.TeamHat_Update()");
                     }
                 }
-            }
-        }
-        
-        [HarmonyPatch(typeof(HatSelector), "ConfirmTeamSelection")]
-        public static class HatSelector_ConfirmTeamSelection_Patch
-        {
-            private static void Postfix(HatSelector __instance)
-            {
-                Logger.Log("Replaced TeamHat with OpenbackHeadphonesTeamHat",
-                    "HatManager.Duck_ConfirmTeamSelection()");
                 
-                Team team = __instance.profile.team;
-                ProfileBox2 box = __instance.box;
-                if (team == Teams.GetTeam("Open-backs"))
-                {
-                    Hat equipment = box.duck.GetEquipment(typeof (Hat)) as Hat;
-                    Hat hat = new OpenbackHeadphonesTeamHat(0.0f, 0.0f, team, box.duck.profile);
-                    Level.Add(hat);
-                    box.duck.Equip(hat, false);
-                    box.duck.Fondle(hat);
-                    if (__instance.hat != null)
-                        Level.Remove(__instance.hat);
-                    __instance.hat = hat;
-                    if (equipment != null)
-                    {
-                        Level.Remove(equipment);
-                        if (Network.isActive)
-                            Send.Message(new NMUnequip(box.duck, equipment), NetMessagePriority.ReliableOrdered);
-                    }
-                    if (Network.isActive)
-                        Send.Message(new NMEquip(box.duck, __instance.hat), NetMessagePriority.ReliableOrdered);
-                }
             }
         }
     }
