@@ -12,8 +12,9 @@ namespace DuckGame.SlooposContentMod
 {
 	public class SlooposContentMod : Mod
 	{
-		private static string _rootDir;
+		public static string _rootDir;
 		private MusicManager _musicManager;
+		private HatManager _hatManager;
 
 		// This function is run before all mods are finished loading.
 		protected override void OnPreInitialize()
@@ -27,6 +28,7 @@ namespace DuckGame.SlooposContentMod
 		protected override void OnPostInitialize()
 		{
 			_musicManager = new MusicManager(GetPath("music/"));
+			_hatManager = new HatManager();
 			
 			Teams.core.teams.Add(new Team("Open-backs", GetPath("Hats/openbackheadphones/Open-back Headphones"), false, false, new Vec2()));
 			

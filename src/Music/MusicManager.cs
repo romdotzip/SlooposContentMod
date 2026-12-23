@@ -1,24 +1,32 @@
-﻿using HarmonyLib;
+﻿using System.Collections.Generic;
+using System.Reflection;
+using HarmonyLib;
 
 namespace DuckGame.SlooposContentMod
 {
     public class MusicManager
     {
-        private string _basePath;
+        private readonly string _basePath;
         private static bool _musicIsEnabled;
-        private static string[] _songsList;
+        private static Dictionary<string, string> _songList;
+        private static int _chanceOfMusicPlaying = 100;
 
         public MusicManager(string path)
         {
             _basePath = path;
             _musicIsEnabled = true;
+            _songList = new Dictionary<string, string>();
             
             LoadMusic();
         }
 
         private void LoadMusic()
         {
-            _songsList.AddToArray(_basePath + "/test.ogg");
+            _songList.Add("character_select", _basePath + "character_select_v1.ogg");
+            foreach (string s in _songList.Keys)
+            {
+                Logger.Log("Added " + s + " to song list", GetType().Name + "." + MethodBase.GetCurrentMethod().Name);
+            }
         }
 
         public void SetMusicEnabled(bool enabled)
@@ -26,14 +34,23 @@ namespace DuckGame.SlooposContentMod
             _musicIsEnabled = enabled;
         }
 
+        // Add all mod songs to the list of total songs
+        //      so that they can be selected in the random track function
         [HarmonyPatch(typeof(Music), "Initialize")]
         public static class InitializeMusicClassPatch
         {
             private static void Postfix(ref string[] ____songList)
             {
-                foreach (string s in _songsList)
+                /*List<string> _tempSongList = new List<string>();
+                _tempSongList = Content.GetFiles("Content/Music/InGame").ToList();
+                foreach (string s in _songList.Values)
                 {
-                    ____songList.AddToArray(s);
+                    _tempSongList.Add(s);
+                }
+                ____songList = _tempSongList.ToArray();*/
+                foreach (string s in _songList.Values)
+                {
+                    ____songList.AddItem(s);
                 }
             }
         }
@@ -43,15 +60,14 @@ namespace DuckGame.SlooposContentMod
         {
             private static void Postfix()
             {
-                Music.Play("C:\\Users\\Matthew\\Documents\\MODS\\SlooposContentMod\\content\\Music\\test.ogg");
                 if (_musicIsEnabled)
                 {
-                    if (Rando.Int(0, 100) < 100)
-                        // Character select
-                        //Music.Play(_songsList[0]);
-                        return;
+                    if (Rando.Int(0, 100) < _chanceOfMusicPlaying)
+                        Music.Play(_songList["character_select"]);
                 }
             }
         }
+        
+        
     }
 }
