@@ -9,7 +9,6 @@ namespace DuckGame.SlooposContentMod
     {
         private string _basePath;
         private static SpriteMap _openbackHeadphonesSprite;
-        private static bool _initLog;
 
         public HatManager(string basePath)
         {
