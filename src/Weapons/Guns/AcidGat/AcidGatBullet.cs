@@ -1,8 +1,6 @@
-﻿using System.Collections.Generic;
-
+﻿
 namespace DuckGame.SlooposContentMod
 {
-    using System;
     public class AcidGatBullet : Bullet
     {
       private readonly Tex2D _beem;

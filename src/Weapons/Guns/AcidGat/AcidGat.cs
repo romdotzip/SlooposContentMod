@@ -1,8 +1,5 @@
-﻿using System.ComponentModel;
-
+﻿
 namespace DuckGame.SlooposContentMod {
-    using System;
-    
     [EditorGroup("Guns|Sloopo's Content Mod")]
     public class AcidGat : Gun
     {
@@ -23,8 +20,8 @@ namespace DuckGame.SlooposContentMod {
                 this._sprite.AddAnimation("idle", .09f, true, 
                     18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35);
             
-            this._sprite.AddAnimation("fire", .25f, true, 0, 1, 2, 3, 4, 5, 6, 7);
-            this._sprite.AddAnimation("empty", .09f, true, 36);
+            this._sprite.AddAnimation("fire", .25f, false, 0, 1, 2, 3, 4, 5, 6, 7);
+            this._sprite.AddAnimation("empty", .09f, true, 36, 36);
             this._sprite.SetAnimation("idle");
             this.graphic = _sprite;
             this.center = new Vec2(14f, 19f);
@@ -60,12 +57,6 @@ namespace DuckGame.SlooposContentMod {
             else
                 this._sprite.SetAnimation("empty");
             this.Fire();
-        }
-
-        public override void Fire()
-        {
-            base.Fire();
-            
         }
     }
 }
