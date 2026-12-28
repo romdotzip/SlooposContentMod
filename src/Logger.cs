@@ -26,6 +26,11 @@ namespace DuckGame.SlooposContentMod
         {
             return String.Format(message, args);
         }
+
+        public static string CallerInfo(string callerName, string methodName)
+        {
+            return callerName + "." + methodName + "()";
+        }
         
         public enum LogType
         {

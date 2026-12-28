@@ -7,6 +7,7 @@ namespace DuckGame.SlooposContentMod
     public class MusicManager
     {
         private readonly string _basePath;
+        private static string _typeName;
         private static bool _musicIsEnabled;
         private static Dictionary<string, string> _songList;
         private static int _chanceOfMusicPlaying = 100;
@@ -14,6 +15,7 @@ namespace DuckGame.SlooposContentMod
         public MusicManager(string path)
         {
             _basePath = path;
+            _typeName = GetType().Name;
             _musicIsEnabled = true;
             _songList = new Dictionary<string, string>();
             
@@ -60,6 +62,7 @@ namespace DuckGame.SlooposContentMod
         {
             private static void Postfix()
             {
+                Logger.Log("Successfully patched", Logger.CallerInfo(_typeName, MethodBase.GetCurrentMethod().Name));
                 if (_musicIsEnabled)
                 {
                     if (Rando.Int(0, 100) < _chanceOfMusicPlaying)
