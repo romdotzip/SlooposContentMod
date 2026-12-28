@@ -6,6 +6,9 @@ namespace DuckGame.SlooposContentMod {
         private SpriteMap _sprite;
         private string _basePath = "guns/acidgat/";
         private string _fireSoundPath;
+        
+        private float _waitTimeBetweenShots = 1f;
+        private float _shotsFired = 0;
 
         public AcidGat(float xval, float yval) : base(xval, yval)
         {
@@ -56,8 +59,13 @@ namespace DuckGame.SlooposContentMod {
             }
             else
                 this._sprite.SetAnimation("empty");
-            this.Fire();
-            this.Fire();
+            FireMultiple();
+        }
+
+        private void FireMultiple()
+        {
+            if (_shotsFired < 3)
+                _waitTimeBetweenShots -= .2f;
             this.Fire();
         }
     }

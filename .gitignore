@@ -1,0 +1,10 @@
+build/
+.idea
+SlooposContentMod*.*
+SlooposContentMod/
+content/Music/
+bin/
+obj/
+mod.conf
+!SlooposContentMod.csproj
+!SlooposContentMod.sln
