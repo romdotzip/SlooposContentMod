@@ -9,19 +9,8 @@
         public AcidGatExplosionPart(float xpos, float ypos, bool doWait = true)
             : base(xpos, ypos)
         {
-            this._sprite = new SpriteMap(GetPath("guns/raygun/raygun-explosion"), 32, 32);
-            switch (Rando.ChooseInt(0, 1, 2))
-            {
-                case 0:
-                    this._sprite.AddAnimation("explode", 1f, false, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
-                    break;
-                case 1:
-                    this._sprite.AddAnimation("explode", 1.2f, false, 0, 1, 2, 3, 4, 5, 5, 6, 7, 8, 9, 10);
-                    break;
-                case 2:
-                    this._sprite.AddAnimation("explode", 0.9f, false, 1, 2, 3, 4, 5, 7, 6, 8, 9, 10);
-                    break;
-            }
+            this._sprite = new SpriteMap(GetPath("guns/acidgat/acidgat-bullet"), 32, 32);
+            this._sprite.AddAnimation("explode", 0.03f, false, 0, 0);
             this._sprite.SetAnimation("explode");
             this.graphic = (Sprite) this._sprite;
             this._sprite.speed = 0.4f + Rando.Float(0.2f);
@@ -44,6 +33,8 @@
                 this.y += this.vSpeed;
             if (!this._sprite.finished)
                 return;
+            RayGunExplosionPart rayGunExplosionPart = new RayGunExplosionPart(x, y);
+            Level.Add(rayGunExplosionPart);
             Level.Remove((Thing) this);
         }
     }

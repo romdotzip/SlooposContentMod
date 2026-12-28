@@ -33,7 +33,7 @@ namespace DuckGame.SlooposContentMod {
             //this._clickSound = GetPath(basePath + "raygun-reload.mp3");
             
             this.ammo = 12;
-            this._ammoType = new ATAcidGat();
+            this._ammoType = new ATAcidGat(GetPath(_basePath));
             this._barrelOffsetTL = new Vec2(30f, 17f);
            
             this.physicsMaterial = PhysicsMaterial.Metal;
@@ -56,6 +56,8 @@ namespace DuckGame.SlooposContentMod {
             }
             else
                 this._sprite.SetAnimation("empty");
+            this.Fire();
+            this.Fire();
             this.Fire();
         }
     }
