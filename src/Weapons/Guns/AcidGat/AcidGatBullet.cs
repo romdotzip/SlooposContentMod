@@ -5,9 +5,6 @@ namespace DuckGame.SlooposContentMod
     {
       private readonly float _explosionSize = 10f;
 
-      private int _drawCount = 0;
-      private Vec2 _initialDrawStart;
-
       public AcidGatBullet(
         float xval,
         float yval,

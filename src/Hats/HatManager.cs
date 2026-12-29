@@ -5,18 +5,13 @@ using HarmonyLib;
 
 namespace DuckGame.SlooposContentMod
 {
-    public class HatManager
+    public class HatManager : Manager
     {
-        private string _basePath;
-        private static string _typeName;
         private static SpriteMap _openbackHeadphonesSprite;
 
-        public HatManager(string basePath)
+        public HatManager(string basePath) : base(basePath)
         {
-            _basePath = basePath;
-            _typeName = GetType().Name;
             _openbackHeadphonesSprite = new SpriteMap(_basePath + "openbackheadphones/Open-back Headphones-pickup", 32, 32);
-            Logger.Log("Initialized", Logger.CallerInfo(_typeName, MethodBase.GetCurrentMethod().Name));
         }
 
         [HarmonyPatch(typeof(TeamHat), "Update")]

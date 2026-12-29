@@ -4,17 +4,9 @@ using HarmonyLib;
 
 namespace DuckGame.SlooposContentMod
 {
-    public class ArcadeManager
+    public class ArcadeManager : Manager
     {
-        private static string _basePath;
-        private static string _typeName;
-        
-        public ArcadeManager(string basePath)
-        {
-            _basePath = basePath;
-            _typeName = GetType().Name;
-            Logger.Log("Initialized", Logger.CallerInfo(_typeName, MethodBase.GetCurrentMethod().Name));
-        }
+        public ArcadeManager(string basePath) : base(basePath) {}
 
         [HarmonyPatch(typeof(TitleScreen), "Update")]
         public static class UpdateTitleScreenPatch
@@ -27,7 +19,7 @@ namespace DuckGame.SlooposContentMod
                     if ((double)Graphics.fade < 0.009999999776482582)
                     {
                         Level.current.Clear();
-                        Level.current = new ArcadeLevel(_basePath + "../levels/Sloopos Arcade.lev");
+                        Level.current = new ArcadeLevel(_basePath + "Sloopos Arcade.lev");
                     }
                 }
             }

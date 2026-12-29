@@ -4,18 +4,14 @@ using HarmonyLib;
 
 namespace DuckGame.SlooposContentMod
 {
-    public class MusicManager
+    public class MusicManager : Manager
     {
-        private readonly string _basePath;
-        private static string _typeName;
         private static bool _musicIsEnabled;
         private static Dictionary<string, string> _songList;
-        private static int _chanceOfMusicPlaying = 100;
+        private static readonly int _chanceOfMusicPlaying = 100;
 
-        public MusicManager(string path)
+        public MusicManager(string basePath) : base(basePath)
         {
-            _basePath = path;
-            _typeName = GetType().Name;
             _musicIsEnabled = true;
             _songList = new Dictionary<string, string>();
             
@@ -70,7 +66,5 @@ namespace DuckGame.SlooposContentMod
                 }
             }
         }
-        
-        
     }
 }
