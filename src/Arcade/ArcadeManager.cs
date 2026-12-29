@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using System.Reflection;
 using HarmonyLib;
 
@@ -19,7 +20,7 @@ namespace DuckGame.SlooposContentMod
                     if ((double)Graphics.fade < 0.009999999776482582)
                     {
                         Level.current.Clear();
-                        Level.current = new ArcadeLevel(_basePath + "Sloopos Arcade.lev");
+                        Level.current = new ArcadeLevel(Path.Combine(_basePath, "..", "levels", "Sloopos Arcade.lev"));
                     }
                 }
             }

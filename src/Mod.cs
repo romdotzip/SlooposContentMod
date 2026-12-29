@@ -28,6 +28,8 @@ namespace DuckGame.SlooposContentMod
 		// This function is run after all mods are loaded.
 		protected override void OnPostInitialize()
 		{
+			Logger.Log("Initialized SlooposContentMod", Logger.CallerInfo(GetType().Name, MethodBase.GetCurrentMethod().Name));
+			
 			_musicManager = new MusicManager(GetPath("music/"));
 			_hatManager = new HatManager(GetPath("hats/"));
 			_arcadeManager = new ArcadeManager(GetPath("arcade/"));
